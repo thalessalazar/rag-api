@@ -1,0 +1,25 @@
+services:
+  qdrant:
+    container_name: rag-vector-store_2
+    image: qdrant/qdrant
+    restart: always
+    platform: linux/amd64 # Apple Silicon, M1, M2...
+    ports:
+      - 6333:6333
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+
+  backend:
+    build: .
+    container_name: rag-api-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+
+    restart: always
+    depends_on:
+      - qdrant
+
+volumes:
+  tmp_vector_store:
