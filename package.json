@@ -13,7 +13,7 @@
     "test:watch": "vitest"
   },
   "keywords": [],
-  "author": "Daniel Castro",
+  "author": "Thales Salazar",
   "license": "ISC",
   "description": "",
   "dependencies": {
